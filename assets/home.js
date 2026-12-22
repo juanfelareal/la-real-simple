@@ -70,6 +70,27 @@
     } else v.pause();
   }));
 
+  // Totales de 2026: suben hasta la cifra real la primera vez que se ven
+  const total = $('#total');
+  if (total && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      for (const el of total.querySelectorAll('[data-n]')) {
+        const n = +el.dataset.n;
+        const end = el.textContent;
+        const t0 = performance.now();
+        const step = t => {
+          const k = Math.min(1, Math.max(0, (t - t0) / 1600));
+          el.textContent = k < 1 ? '$' + Math.round(n * (1 - (1 - k) ** 4)).toLocaleString('es-CO') : end;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }, { threshold: .4 });
+    io.observe(total);
+  }
+
   // Mentoría: el servidor firma el pedido y Bold cobra
   const pay = $('#m-pay');
   const msg = $('#m-msg');

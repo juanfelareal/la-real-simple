@@ -40,6 +40,11 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .nav .btn{height:44px;padding:0 20px;font-size:15px}
 .hero{padding-block:clamp(40px,3.6vw,52px) 0;overflow:clip}
 .hero-in{display:grid;gap:40px}
+.total{margin-top:clamp(40px,4vw,60px);padding-top:28px;border-top:1px solid var(--ink)}
+.total dl{display:grid;gap:24px}
+.total dt{font-size:17px;color:var(--ink-2)}
+.total dd{margin-top:4px;font-size:clamp(34px,4.5vw,66px);line-height:1.05;letter-spacing:-.045em;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total p{margin-top:18px;font-size:15px;color:var(--ink-2)}
 .partners{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:17px;font-weight:500}
 .partners li{display:flex;align-items:center;gap:10px}
 .partners svg{width:26px;height:26px;fill:currentColor}
@@ -65,8 +70,8 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .app .x{display:none}
 
 /* Marcas */
-.brands{padding-block:56px 60px;overflow:hidden}
-.brands p{font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1.25;max-width:32ch;margin-bottom:40px;font-weight:500}
+.brands{padding-block:clamp(72px,8vw,120px) 72px;overflow:hidden}
+.brands p{font-size:clamp(34px,4.6vw,68px);letter-spacing:-.04em;line-height:1.04;max-width:22ch;margin-bottom:clamp(40px,4.5vw,64px);font-weight:500}
 .track{display:flex;align-items:center;width:max-content;animation:slide 110s linear infinite}
 .track+.track{animation-direction:reverse;margin-top:34px}
 .brands:hover .track{animation-play-state:paused}
@@ -266,6 +271,7 @@ footer a{padding-block:8px} footer a:hover{color:var(--on-dark)}
   .gp-in{grid-template-columns:1.5fr 1fr;gap:72px}
   .gpart .price{position:sticky;top:88px}
   .ment .wrap{grid-template-columns:1.5fr 1fr;gap:72px;align-items:start}
+  .total dl{grid-template-columns:1.25fr 1fr;gap:40px}
   .res-top{grid-template-columns:1.35fr 1fr;align-items:end;gap:56px}
   .charts{grid-template-columns:1fr 1fr;gap:56px}
   .case{grid-template-columns:1fr 2fr;gap:56px;align-items:end}
