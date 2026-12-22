@@ -52,11 +52,12 @@
   const panel = root.firstElementChild;
   let lastFocus = null;
 
-  function open(service) {
+  function open(service, revenue) {
     lastFocus = document.activeElement;
     if (!service) return;
     if (state.step === 'done') reset();
     // Si cambia de servicio se conservan los datos, pero vuelve al paso 1
+    if (revenue) { state.data.revenue = revenue; state.step = 'form'; }
     if (state.data.service !== service) { state.data.service = service; state.step = 'form'; state.time = null; }
     render();
     root.hidden = false;
@@ -78,7 +79,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) close(); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-book]');
-    if (b) { e.preventDefault(); open(b.dataset.book); }
+    if (b) { e.preventDefault(); open(b.dataset.book, b.dataset.rev); }
   });
 
   function head(stepText) {

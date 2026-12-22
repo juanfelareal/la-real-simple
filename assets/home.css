@@ -38,7 +38,7 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .nav nav{display:none;gap:30px;font-size:16px}
 .nav nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .nav .btn{height:44px;padding:0 20px;font-size:15px}
-.hero{padding-block:clamp(40px,3.6vw,52px) 0;overflow:clip}
+.hero{padding-block:clamp(40px,3.6vw,52px) clamp(48px,5vw,72px);overflow:clip}
 .hero-in{display:grid;gap:40px}
 .total{margin-top:clamp(40px,4vw,60px);padding-top:28px;border-top:1px solid var(--ink)}
 .total h2{font-size:clamp(30px,3.6vw,52px);line-height:1.05;letter-spacing:-.04em;font-weight:500;max-width:22ch;margin-bottom:clamp(28px,3vw,44px)}
@@ -56,11 +56,13 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .hero h1{font-size:clamp(46px,6.6vw,100px);line-height:.94;letter-spacing:-.05em;font-weight:500;text-wrap:balance;max-width:11ch}
 .hero .lead{margin-top:24px;font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:42ch;color:var(--ink-2)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.app{margin-top:clamp(32px,3.4vw,48px);background:var(--surface);border:1px solid var(--line-2);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 60px -30px rgba(18,18,18,.35);display:grid}
+.app{margin-top:clamp(32px,3.4vw,48px);background:var(--surface);border:1px solid var(--line-2);color:var(--ink);border-radius:18px;overflow:hidden;display:grid}
 .app aside{display:none}
-.app-in{padding:22px 18px 0}
+.app-in{padding:22px 18px 14px}
 .app header{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline}
-.app h2{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em}
+.month{margin-top:clamp(64px,7vw,104px)}
+.month p{margin-top:10px;color:var(--on-dark-2);max-width:54ch}
+.app h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em}
 .app header p{font-size:14px;color:var(--muted)}
 .app table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px;font-variant-numeric:tabular-nums}
 .app th,.app td{text-align:right;padding:11px 0 11px 10px;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}
@@ -146,7 +148,35 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .quotes figcaption{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:16px}
 .quotes figcaption img{height:34px;width:auto;filter:brightness(0)}
 
+/* Antes y ahora */
+.jump{display:grid;gap:22px;margin-top:clamp(44px,5vw,72px);padding-block:26px;border-block:1.5px solid var(--ink)}
+.jump dt{font-size:17px;color:var(--ink-2)}
+.jump dd{font-size:clamp(54px,8vw,116px);line-height:1;letter-spacing:-.055em;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jump div:first-child dd{color:var(--muted)}
+
+/* Problemas */
+.pain ul{list-style:none;display:grid;gap:32px;margin-top:clamp(44px,5vw,72px)}
+.pain li{border-top:1.5px solid var(--ink);padding-top:18px}
+.pain p{margin-top:10px;color:var(--ink-2);max-width:40ch}
+
 /* Growth Partner */
+.rhythm{margin-top:clamp(64px,7vw,104px)}
+.rhythm .steps{margin-top:28px}
+.rhythm .steps b{font-size:20px;font-weight:600}
+.fit{display:grid;gap:14px;margin-top:clamp(56px,6vw,88px)}
+.fit>div{border:1px solid var(--line-2);border-radius:var(--r-lg);padding:clamp(24px,2.8vw,40px);background:var(--surface)}
+.fit>.no{background:none}
+.fit ul{list-style:none;margin-top:20px;display:grid;gap:14px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:12px}
+.fit li::before{content:"✓";font-weight:600}
+.fit .no li{color:var(--ink-2)}
+.fit .no li::before{content:"✕"}
+
+/* Cierre */
+.ask{display:grid;gap:36px}
+.opts{display:grid;gap:10px}
+.opts button{height:60px;padding:0 24px;text-align:left;border:1px solid rgba(243,241,237,.35);border-radius:14px;background:none;font-size:18px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.opts button:hover{background:var(--on-dark);color:var(--ink)}
 .gp-top,.o-top{display:grid;gap:8px}
 .gp-in{display:grid;gap:44px;margin-top:clamp(44px,5vw,72px)}
 .inc{list-style:none;display:grid}
@@ -163,7 +193,7 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .solo a{color:var(--ink)}
 
 /* Orbit */
-.orbit h2{max-width:16ch}
+.orbit h2{max-width:22ch;font-size:clamp(32px,4.4vw,60px)}
 .day{display:grid;gap:36px;margin-top:clamp(44px,5vw,72px)}
 .pk{font-size:16px;color:var(--on-dark-2)}
 .pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:clamp(220px,26vw,400px)}
@@ -253,7 +283,9 @@ footer a{padding-block:8px} footer a:hover{color:var(--on-dark)}
   .mods{grid-template-columns:1fr 1fr}
   .inc li{grid-template-columns:1fr 1.5fr}
   .team{grid-template-columns:repeat(5,1fr);gap:36px 16px}
-  .steps{grid-template-columns:repeat(3,1fr);gap:32px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:28px}
+  .jump{grid-template-columns:1fr 1.15fr auto;gap:32px;align-items:end}
+  .pain ul,.fit{grid-template-columns:1fr 1fr}
   .facts{grid-template-columns:repeat(3,1fr)}
   .data>div{grid-template-columns:1.3fr 1fr}
   .head{grid-template-columns:1.3fr 1fr;align-items:end;gap:32px}
@@ -268,7 +300,7 @@ footer a{padding-block:8px} footer a:hover{color:var(--on-dark)}
   .app aside b{color:var(--ink);font-size:20px;font-weight:600;padding:0 12px 16px}
   .app aside span{padding:9px 12px;border-radius:10px}
   .app aside .on{background:var(--ink);color:var(--on-dark)}
-  .app-in{padding:26px 32px 0}
+  .app-in{padding:26px 32px 20px}
   .o-top,.gp-top{grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
   .day{grid-template-columns:1fr 1.15fr;gap:72px;align-items:end}
   .mods{grid-template-columns:repeat(4,1fr)}
@@ -283,6 +315,7 @@ footer a{padding-block:8px} footer a:hover{color:var(--on-dark)}
   .ba{margin-top:0}
   .faq .wrap{grid-template-columns:1fr 1.4fr;gap:64px}
   .bar{display:none}
+  .ask{grid-template-columns:1.2fr 1fr;gap:72px;align-items:center}
   footer .wrap{padding-bottom:28px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.brands .wrap~*{overflow-x:auto}}
