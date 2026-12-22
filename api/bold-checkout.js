@@ -5,6 +5,7 @@ const crypto = require('crypto');
 
 const PRODUCTS = {
   mentoria: { amount: '2000', currency: 'USD', description: 'Mentoría para agencias y traffickers' },
+  academia: { amount: '3500000', currency: 'COP', description: 'Academia del ecommerce, grupo fundador' },
 };
 
 module.exports = (req, res) => {

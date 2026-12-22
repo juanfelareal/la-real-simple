@@ -1,0 +1,63 @@
+/* LA REAL — Academia y Mentoría. Se carga después de home.css. */
+.prog .hero h1{font-size:clamp(42px,5.4vw,80px);line-height:.98;max-width:14ch}
+.kick{margin-bottom:18px;font-size:18px;font-weight:500}
+.when{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--ink)}
+.when dt{font-size:16px;color:var(--ink-2)}
+.when dd{margin-top:2px;font-size:clamp(21px,2.2vw,32px);line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.seats{display:flex;align-items:center;gap:12px;margin-top:24px;font-weight:500}
+.seats span{display:flex;gap:4px}
+.seats i{width:18px;height:8px;border-radius:4px;background:var(--ink)}
+.seats .free{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tl .out{margin-top:20px;padding-top:14px;border-top:1px solid var(--line-2);color:var(--ink);font-size:18px;line-height:1.4}
+.tl .out b{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+.prog .tl>li{padding-bottom:clamp(48px,5vw,76px)}
+.prog .tl>li:last-child{padding-bottom:0}
+.solo-ch{margin-top:clamp(44px,5vw,72px)}
+.duo{display:grid;gap:14px;margin-top:clamp(36px,4vw,60px)}
+.duo>div{padding:clamp(24px,2.8vw,40px);border-radius:var(--r-lg);border:1px solid var(--line-2);background:var(--surface)}
+.duo .n{font-size:16px;color:var(--muted);margin-bottom:10px}
+.duo h3{font-size:clamp(27px,3vw,40px)}
+.duo h3+p{margin-top:12px;color:var(--ink-2);max-width:42ch}
+.also{list-style:none;display:grid;gap:18px 32px;margin-top:32px;color:var(--ink-2)}
+.also b{color:var(--ink);font-weight:600}
+.prog .steps{margin-top:clamp(36px,4vw,60px)}
+.prog .steps b{font-size:22px;font-weight:600}
+.has.wide{margin-top:clamp(28px,3vw,44px)}
+.has.wide li{font-size:18px;padding:14px 0}
+.close h2{max-width:16ch}
+/* Calculadora */
+.calc{display:grid;gap:48px;margin-top:clamp(40px,5vw,72px)}
+.ins{display:grid;gap:34px}
+.ins label{display:grid;gap:6px;font-size:17px;color:var(--on-dark-2)}
+.ins output{font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.04em;font-weight:500;color:var(--on-dark);font-variant-numeric:tabular-nums}
+.ins input{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;margin-top:4px}
+.ins input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#6B6863}
+.ins input::-moz-range-track{height:4px;border-radius:2px;background:#6B6863}
+.ins input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--on-dark)}
+.ins input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--on-dark)}
+.meter{height:14px;margin-top:26px;border-radius:7px;background:#55534F;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.res-c dl{margin-top:22px}
+.res-c dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(243,241,237,.18)}
+.res-c dd{font-variant-numeric:tabular-nums}
+.res-c .u{font-weight:600}
+@media(min-width:700px){
+  .when{grid-template-columns:repeat(4,auto);justify-content:space-between}
+  .duo,.also{grid-template-columns:1fr 1fr}
+  .prog .steps.three,.prog .mods.three{grid-template-columns:repeat(3,1fr)}
+  .prog .team.four{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:980px){
+  .calc{grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+  .prog .tl>li{display:grid;grid-template-columns:1.3fr 1fr;column-gap:64px;align-items:start}
+  .prog .tl>li h3,.prog .tl>li p:not(.out){grid-column:1}
+  .prog .tl .out{grid-column:2;grid-row:1/span 2;margin-top:4px}
+}
+@media(max-width:699px){
+  .prog .founder img{height:92vw}
+  .prog .mods.three{grid-template-columns:1fr}
+  .prog .mods.three p{display:block}
+  .prog .team.four{grid-template-columns:1fr 1fr}
+  .prog .team.four figure:last-child{grid-column:auto}
+  .prog .team.four figcaption{font-size:15px}
+}

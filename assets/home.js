@@ -106,51 +106,6 @@
     io.observe(total);
   }
 
-  // Mentoría: el servidor firma el pedido y Bold cobra
-  const pay = $('#m-pay');
-  const msg = $('#m-msg');
-  const bold = () => new Promise((ok, fail) => {
-    if (window.BoldCheckout) { ok(); return; }
-    const s = document.createElement('script');
-    s.src = 'https://checkout.bold.co/library/boldPaymentButton.js';
-    s.onload = () => (window.BoldCheckout ? ok() : fail(new Error()));
-    s.onerror = () => { s.remove(); fail(new Error()); };
-    document.head.append(s);
-  });
-  // El botón de pago solo aparece cuando el servidor ya tiene las llaves de Bold
-  fetch('/api/bold-checkout').then((r) => (r.ok ? r.json() : {})).then(({ ready }) => {
-    if (!ready) return;
-    $('#m-ask').hidden = true;
-    pay.hidden = $('#m-bold').hidden = false;
-  }).catch(() => {});
-  pay.addEventListener('click', async () => {
-    pay.disabled = true;
-    msg.textContent = 'Abriendo el pago…';
-    try {
-      const [r] = await Promise.all([
-        fetch('/api/bold-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'mentoria' }) }),
-        bold(),
-      ]);
-      if (!r.ok) throw new Error();
-      const order = await r.json();
-      new window.BoldCheckout({ ...order, redirectionUrl: `${location.origin}/` }).open();
-      msg.textContent = '';
-    } catch {
-      msg.textContent = 'No pudimos abrir el pago. Intenta de nuevo o escríbenos por WhatsApp.';
-    }
-    pay.disabled = false;
-  });
-  // Al volver de Bold. El estado de la URL es informativo: el pago se confirma en el panel de Bold.
-  const back = new URLSearchParams(location.search);
-  if ((back.get('bold-order-id') || '').startsWith('mentoria-')) {
-    msg.textContent = {
-      approved: `Bold reportó tu pago como aprobado. Guarda tu número de pedido: ${back.get('bold-order-id')}.`,
-      rejected: 'Bold no aprobó el pago. Puedes intentarlo de nuevo.',
-      failed: 'El pago no se completó. Puedes intentarlo de nuevo.',
-    }[back.get('bold-tx-status')] || 'Tu pago está en proceso. Bold te avisa cuando se confirme.';
-    $('#mentoria').scrollIntoView();
-  }
-
   // La Academia se anuncia hasta el día en que inicia
   if (new Date() > new Date('2027-01-15T23:59:59-05:00')) $('#academia').remove();
 })();
