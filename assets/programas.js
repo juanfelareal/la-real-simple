@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
 
-  // Pago: el servidor firma el pedido y Bold cobra. Sin llaves en el servidor queda el botón de WhatsApp.
+  // Pago: el servidor firma el pedido y Bold cobra. En la Academia, sin llaves en el servidor queda el botón de WhatsApp.
   const bold = () => new Promise((ok, fail) => {
     if (window.BoldCheckout) { ok(); return; }
     const s = document.createElement('script');
@@ -19,10 +19,11 @@
   const START = new Date('2027-01-15T10:00:00-05:00');
   const closed = product === 'academia' && new Date() > START;
 
-  if (!closed) {
+  const ask = $('[data-ask]', box);
+  if (ask && !closed) {
     fetch('/api/bold-checkout').then((r) => (r.ok ? r.json() : {})).then(({ ready }) => {
       if (!ready) return;
-      $('[data-ask]', box).hidden = true;
+      ask.hidden = true;
       pay.hidden = $('[data-fine]', box).hidden = false;
     }).catch(() => {});
   }
@@ -40,7 +41,7 @@
       new window.BoldCheckout({ ...order, redirectionUrl: location.origin + location.pathname }).open();
       msg.textContent = '';
     } catch {
-      msg.textContent = 'No pudimos abrir el pago. Intenta de nuevo o escríbenos por WhatsApp.';
+      msg.textContent = `No pudimos abrir el pago. Intenta de nuevo en unos minutos${ask ? ' o escríbenos por WhatsApp' : ''}.`;
     }
     pay.disabled = false;
   });
@@ -61,7 +62,7 @@
     if (closed) {
       document.querySelectorAll('[data-open]').forEach((e) => e.remove());
       days.textContent = 'Este grupo ya empezó. Escríbenos y te contamos del próximo.';
-      $('[data-ask]', box).textContent = 'Preguntar por el próximo grupo';
+      ask.textContent = 'Preguntar por el próximo grupo';
     } else {
       const n = Math.ceil((START - Date.now()) / 86400000);
       days.textContent = n === 1 ? 'Falta 1 día para empezar.' : `Faltan ${n} días para empezar.`;
