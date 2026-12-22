@@ -85,6 +85,33 @@
     } else v.pause();
   }));
 
+  // Correos: flechas en el computador; al tocar uno se abre completo
+  const mails = $('#mails'), nav = $('#mails-nav'), full = $('#full');
+  const list = [...mails.querySelectorAll('button')], pic = $('#full img');
+  const [prev, next] = nav.querySelectorAll('button');
+  const sync = () => { prev.disabled = mails.scrollLeft < 4; next.disabled = mails.scrollLeft + mails.clientWidth >= mails.scrollWidth - 4; };
+  nav.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) mails.scrollBy({ left: b.dataset.go * mails.clientWidth * .75, behavior: 'smooth' }); });
+  mails.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+  let at = 0;
+  const open = (n) => {
+    at = (n + list.length) % list.length;
+    const b = list[at];
+    pic.removeAttribute('src');
+    pic.width = 900; pic.height = b.dataset.h; pic.alt = b.querySelector('img').alt; pic.src = b.dataset.mail;
+    $('#full-t').innerHTML = b.querySelector('span').innerHTML;
+    $('.full-in').scrollTop = 0;
+  };
+  list.forEach((b, n) => b.addEventListener('click', () => { open(n); full.showModal(); document.documentElement.style.overflow = 'hidden'; }));
+  full.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  full.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (e.target === full || (b && 'x' in b.dataset)) full.close();
+    else if (b) open(at + +b.dataset.go);
+  });
+  full.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') open(at + 1); if (e.key === 'ArrowLeft') open(at - 1); });
+
   // Totales de 2026: suben hasta la cifra real la primera vez que se ven
   const total = $('#total');
   if (total && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
@@ -106,6 +133,9 @@
     io.observe(total);
   }
 
-  // La Academia se anuncia hasta el día en que inicia
-  if (new Date() > new Date('2027-01-15T23:59:59-05:00')) $('#academia').remove();
+  // La Mentoría para marcas se anuncia hasta el día en que inicia
+  if (new Date() > new Date('2027-01-15T23:59:59-05:00')) {
+    $('#academia').remove();
+    if (!$('.offers > div')) { $('#mentorias').remove(); $('.nav a[href="#mentorias"]')?.remove(); }
+  }
 })();

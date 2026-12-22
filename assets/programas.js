@@ -1,8 +1,8 @@
-// LA REAL — Academia y Mentoría: pago con Bold y detalles de la página
+// LA REAL — Mentorías: pago con Bold y detalles de la página
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
 
-  // Pago: el servidor firma el pedido y Bold cobra. En la Academia, sin llaves en el servidor queda el botón de WhatsApp.
+  // Pago: el servidor firma el pedido y Bold cobra. En la de marcas, sin llaves en el servidor queda el botón de WhatsApp.
   const bold = () => new Promise((ok, fail) => {
     if (window.BoldCheckout) { ok(); return; }
     const s = document.createElement('script');
@@ -15,7 +15,7 @@
   const product = box.dataset.pago;
   const pay = $('[data-pay]', box);
   const msg = $('[data-msg]', box);
-  // Inscripciones de la Academia: hasta que inicia el grupo fundador
+  // Inscripciones de la Mentoría para marcas: hasta que inicia el grupo fundador
   const START = new Date('2027-01-15T10:00:00-05:00');
   const closed = product === 'academia' && new Date() > START;
 
@@ -56,7 +56,7 @@
     $('#precio').scrollIntoView();
   }
 
-  // Academia: días que faltan, o aviso de que el grupo ya empezó
+  // Mentoría para marcas: días que faltan, o aviso de que el grupo ya empezó
   const days = $('[data-days]');
   if (days) {
     if (closed) {
