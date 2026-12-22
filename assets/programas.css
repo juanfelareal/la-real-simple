@@ -26,7 +26,7 @@
 .has.wide li{font-size:18px;padding:14px 0}
 .close h2{max-width:16ch}
 /* Precio de las primeras tres agencias */
-.when s{font-weight:400;color:var(--muted);margin-left:4px}
+.when s{font-weight:400;color:var(--muted)}
 .price .first3{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--on-dark);font-size:15px;font-weight:500}
 .price .was{margin:18px 0 6px;font-size:17px;color:var(--ink-2)}
 .price .rule{margin:16px 0 4px;font-size:16px;line-height:1.4;color:var(--ink-2)}
