@@ -61,3 +61,4 @@
   .prog .team.four figure:last-child{grid-column:auto}
   .prog .team.four figcaption{font-size:15px}
 }
+.big-sub{font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--ink);max-width:34ch}
