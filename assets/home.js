@@ -82,7 +82,7 @@
         const t0 = performance.now();
         const step = t => {
           const k = Math.min(1, Math.max(0, (t - t0) / 1600));
-          el.textContent = k < 1 ? '$' + Math.round(n * (1 - (1 - k) ** 4)).toLocaleString('es-CO') : end;
+          el.textContent = k < 1 ? (end[0] === '$' ? '$' : '') + Math.round(n * (1 - (1 - k) ** 4)).toLocaleString('es-CO') : end;
           if (k < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
