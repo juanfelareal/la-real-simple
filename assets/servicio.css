@@ -42,3 +42,4 @@
   .svc .price{top:80px}
 }
 @media(max-width:699px){.svc .mods.tres{grid-template-columns:1fr}.svc .mods.tres p{display:block}.svc .gp-in .price{order:0}}
+.how figure+figure{margin-top:16px}
