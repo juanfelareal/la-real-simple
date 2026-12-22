@@ -43,3 +43,8 @@
 }
 @media(max-width:699px){.svc .mods.tres{grid-template-columns:1fr}.svc .mods.tres p{display:block}.svc .gp-in .price{order:0}}
 .how figure+figure{margin-top:16px}
+.how .crew{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 14px;margin-top:32px;max-width:480px}
+.how .crew figure{display:block;margin:0}
+.how .crew img{width:100%;height:auto;aspect-ratio:4/5}
+.how .crew figcaption{margin-top:10px;font-size:15px;line-height:1.35}
+.how .crew figcaption b{font-size:17px}
