@@ -3,7 +3,7 @@
 // Disponibilidad y reserva: /api/get-availability y /api/book-appointment (Google Calendar).
 (() => {
   const REVENUE = ['Aún no vendo online', 'Menos de $20M al mes', '$20M a $50M al mes', '$50M a $150M al mes', '$150M a $500M al mes', 'Más de $500M al mes'];
-  // Con estas ventas Growth Partner todavía no conviene: se ofrece la Academia
+  // Con estas ventas Growth Partner todavía no conviene: se ofrece la Mentoría para marcas
   const EARLY = REVENUE.slice(0, 2);
   const WA = 'https://wa.me/573043148428?text=' + encodeURIComponent('Hola, vengo de la página de LA REAL y quiero hablar de mi marca.');
   const FIELDS = [
@@ -161,14 +161,14 @@
 
   // ---------- Todavía no es para Growth Partner ----------
   function renderEarly() {
-    const open = new Date() <= new Date('2027-01-15T23:59:59-05:00'); // la Academia se anuncia hasta que inicia
+    const open = new Date() <= new Date('2027-01-15T23:59:59-05:00'); // la mentoría se anuncia hasta que inicia
     panel.innerHTML = `${head('Antes de agendar')}
       <h3 id="ag-title">Growth Partner <b>todavía no te conviene.</b></h3>
       <p class="ag-sub">Con menos de $20M al mes en ventas, nuestro valor fijo te dejaría muy poco margen. ${open
-        ? 'Si ya tienes un producto probado, empieza por la Academia: 3 meses, con dos sesiones en vivo cada semana, para que tú o tu equipo hagan crecer la tienda.'
+        ? 'Si ya tienes un producto probado, empieza por la Mentoría para marcas: 3 meses en grupo, con dos sesiones en vivo cada semana, para que tú o tu equipo hagan crecer la tienda.'
         : 'Cuéntanos de tu marca por WhatsApp y te decimos por dónde empezar.'}</p>
       <div class="ag-actions">${open
-        ? `<a class="btn btn-dark" href="/acompanamiento">Ver la Academia</a><a class="ag-back" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`
+        ? `<a class="btn btn-dark" href="/acompanamiento">Ver la mentoría</a><a class="ag-back" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`
         : `<a class="btn btn-dark" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`}</div>
       <button class="ag-back" type="button" data-change>Vendo más de $20M al mes</button>`;
     panel.querySelector('[data-change]').addEventListener('click', () => { state.data.revenue = ''; state.step = 'form'; render(); });
