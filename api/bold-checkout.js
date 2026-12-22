@@ -12,7 +12,7 @@ module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const apiKey = (process.env.BOLD_IDENTITY_KEY || '').trim();
   const secret = (process.env.BOLD_SECRET_KEY || '').trim();
-  // La página pregunta si el pago está listo. Sin llaves deja el botón de WhatsApp.
+  // La página pregunta si el pago está listo. Las variables nuevas entran con el siguiente despliegue.
   if (req.method === 'GET') return res.status(200).json({ ready: Boolean(apiKey && secret) });
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Método no permitido' }); }
 
