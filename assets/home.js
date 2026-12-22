@@ -132,10 +132,4 @@
     }, { threshold: .4 });
     io.observe(total);
   }
-
-  // La Mentoría para marcas se anuncia hasta el día en que inicia
-  if (new Date() > new Date('2027-01-15T23:59:59-05:00')) {
-    $('#academia').remove();
-    if (!$('.offers > div')) { $('#mentorias').remove(); $('.nav a[href="#mentorias"]')?.remove(); }
-  }
 })();

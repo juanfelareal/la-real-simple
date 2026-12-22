@@ -15,12 +15,8 @@
   const product = box.dataset.pago;
   const pay = $('[data-pay]', box);
   const msg = $('[data-msg]', box);
-  // Inscripciones de la Mentoría para marcas: hasta que inicia el grupo fundador
-  const START = new Date('2027-01-15T10:00:00-05:00');
-  const closed = product === 'academia' && new Date() > START;
-
   const ask = $('[data-ask]', box);
-  if (ask && !closed) {
+  if (ask) {
     fetch('/api/bold-checkout').then((r) => (r.ok ? r.json() : {})).then(({ ready }) => {
       if (!ready) return;
       ask.hidden = true;
@@ -54,19 +50,6 @@
       failed: 'El pago no se completó. Puedes intentarlo de nuevo.',
     }[back.get('bold-tx-status')] || 'Tu pago está en proceso. Bold te avisa cuando se confirme.';
     $('#precio').scrollIntoView();
-  }
-
-  // Mentoría para marcas: días que faltan, o aviso de que el grupo ya empezó
-  const days = $('[data-days]');
-  if (days) {
-    if (closed) {
-      document.querySelectorAll('[data-open]').forEach((e) => e.remove());
-      days.textContent = 'Este grupo ya empezó. Escríbenos y te contamos del próximo.';
-      ask.textContent = 'Preguntar por el próximo grupo';
-    } else {
-      const n = Math.ceil((START - Date.now()) / 86400000);
-      days.textContent = n === 1 ? 'Falta 1 día para empezar.' : `Faltan ${n} días para empezar.`;
-    }
   }
 
   // Gráfica: el dato de cada barra al pasar el cursor o el dedo

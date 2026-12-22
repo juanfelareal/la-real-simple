@@ -53,3 +53,10 @@
   .prog .team.four figcaption{font-size:15px}
 }
 .big-sub{font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--ink);max-width:34ch}
+.prog h2 .h2-n{display:block;margin-top:14px;font-size:clamp(20px,2.2vw,28px);line-height:1.25;letter-spacing:-.02em;color:var(--ink-2)}
+.shot{margin-top:clamp(36px,4vw,56px);max-width:980px;margin-inline:auto}
+.shot img{display:block;width:100%;height:auto;padding:clamp(8px,1.6vw,20px);background:#fff;border:1px solid var(--line);border-radius:16px}
+.shot figcaption{margin-top:14px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.shot b{font-weight:600;color:var(--ink)}
+.price .was:first-child{margin-top:0}
+.price .fund{margin-top:12px;font-weight:600;color:var(--ink)}
