@@ -165,7 +165,7 @@
     panel.innerHTML = `${head('Antes de agendar')}
       <h3 id="ag-title">Growth Partner <b>todavía no te conviene.</b></h3>
       <p class="ag-sub">Con menos de $20M al mes en ventas, nuestro valor fijo te dejaría muy poco margen. ${open
-        ? 'Si ya tienes un producto probado, empieza por la Mentoría para marcas: 3 meses en grupo, con dos sesiones en vivo cada semana, para que tú o tu equipo hagan crecer la tienda.'
+        ? 'Si ya tienes un producto probado, empieza por la Mentoría para marcas: 3 meses en grupo, con clases grabadas y una sesión en vivo cada semana, para que tú o tu equipo hagan crecer la tienda.'
         : 'Cuéntanos de tu marca por WhatsApp y te decimos por dónde empezar.'}</p>
       <div class="ag-actions">${open
         ? `<a class="btn btn-dark" href="/acompanamiento">Ver la mentoría</a><a class="ag-back" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`
