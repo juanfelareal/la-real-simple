@@ -9,14 +9,16 @@ const PRODUCTS = {
 
 module.exports = (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Método no permitido' }); }
+  const apiKey = (process.env.BOLD_IDENTITY_KEY || '').trim();
+  const secret = (process.env.BOLD_SECRET_KEY || '').trim();
+  // La página pregunta si el pago está listo. Sin llaves deja el botón de WhatsApp.
+  if (req.method === 'GET') return res.status(200).json({ ready: Boolean(apiKey && secret) });
+  if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Método no permitido' }); }
 
   const id = req.body && req.body.product;
   const product = typeof id === 'string' && Object.hasOwn(PRODUCTS, id) ? PRODUCTS[id] : null;
   if (!product) return res.status(400).json({ error: 'Producto no válido' });
 
-  const apiKey = (process.env.BOLD_IDENTITY_KEY || '').trim();
-  const secret = (process.env.BOLD_SECRET_KEY || '').trim();
   if (!apiKey || !secret) return res.status(503).json({ error: 'El pago en línea no está disponible' });
 
   const orderId = `${id}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;

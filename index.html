@@ -113,7 +113,7 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
         <div><h3>Repones a tiempo</h3><p>Lo que vendes de cada producto y cuántas unidades hay que reponer.</p></div>
         <div><h3>Cierras el mes completo</h3><p>Gastos fijos y puntuales en el mismo lugar, hasta la utilidad neta.</p></div>
       </div>
-      <p class="live">Se actualiza cada 3 minutos. Lo abres desde el computador o el celular, y ahí mismo ves las tareas que estamos haciendo para tu marca.</p>
+      <p class="live">Lo abres desde el computador o el celular, y ahí mismo ves las tareas que estamos haciendo para tu marca.</p>
     </div>
   </section>
 
@@ -158,6 +158,7 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
         <li><h3>Se te acaban los anuncios.</h3><p>El que funcionaba se desgastó y no hay otro listo.</p></li>
         <li><h3>Coordinas a cuatro proveedores.</h3><p>Tienda, pauta, videos y correos por separado, y nadie responde por el resultado.</p></li>
       </ul>
+      <div class="no"><h3>No es para ti si</h3><ul><li>Apenas vas a lanzar y todavía no vendes.</li><li>Buscas al proveedor más barato.</li><li>Quieres resultados sin invertir en anuncios.</li><li>No quieres compartir tus números y tus costos.</li><li><span>Prefieres aprender a hacerlo tú. Para eso está la <a class="link" href="acompanamiento">Academia</a>.</span></li></ul></div>
     </div>
   </section>
 
@@ -192,10 +193,6 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
           <li><b>Cada mes</b><p>Sesión estratégica contigo para definir el foco del mes siguiente.</p></li>
           <li><b>A los 90 días</b><p>Comparamos los resultados con los objetivos que acordamos al inicio.</p></li>
         </ol>
-      </div>
-      <div class="fit">
-        <div><h3>Funciona mejor cuando</h3><ul><li>Tu marca ya vende todos los meses.</li><li>Quieres un solo equipo a cargo de todo.</li><li>Nos compartes tus números reales, con costos.</li><li>Puedes aprobar rápido y sostener la inversión en pauta.</li></ul></div>
-        <div class="no"><h3>No es para ti si</h3><ul><li>Apenas vas a lanzar y todavía no vendes.</li><li>Buscas al proveedor más barato.</li><li>Quieres resultados sin invertir en anuncios.</li><li><span>Prefieres aprender a hacerlo tú. Para eso está la <a class="link" href="#academia">Academia</a>.</span></li></ul></div>
       </div>
       <p class="solo">¿Solo necesitas una parte? También trabajamos <a class="link" href="servicios/shopify">tienda en Shopify</a>, <a class="link" href="servicios/pauta">pauta</a>, <a class="link" href="servicios/contenido-ugc">videos</a> y <a class="link" href="servicios/email-marketing">email</a> por separado.</p>
     </div>
@@ -244,7 +241,7 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
           </div>
         </li>
         <li>
-          <h3>Diseñamos tu estrategia de contenido y creamos +30 videos al mes</h3>
+          <h3>Diseñamos tu estrategia de contenido y creamos 30 videos al mes</h3>
           <p>Definimos los ángulos de tu marca, escribimos los guiones, buscamos a los creadores y editamos. Todos salen a probarse en pauta.</p>
           <div class="row" tabindex="0" aria-label="Videos">
     <button class="vid" type="button" data-v="assets/ugc26/si-yeyo-v2.mp4" aria-label="Reproducir video 1"><img src="assets/ugc26/si-yeyo-v2.jpg" alt="" loading="lazy"><span>Ver video</span></button>
@@ -309,10 +306,11 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
       <aside class="price">
         <p class="big">US$2.000<small>Pago único</small></p>
         <ul class="has"><li>8 sesiones individuales de 60 minutos, por videollamada</li><li>Revisión de una cuenta o tienda de tus clientes en cada sesión</li><li>Nuestras plantillas de propuesta, reporte, P&amp;L y guion para creadores</li><li>Dudas por WhatsApp entre sesiones</li><li>Grabación de cada sesión</li></ul>
-        <button class="btn btn-dark" type="button" id="m-pay">Pagar la mentoría</button>
+        <a class="btn btn-dark" id="m-ask" href="https://wa.me/573043148428?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20LA%20REAL%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20mentor%C3%ADa." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <button class="btn btn-dark" type="button" id="m-pay" hidden>Pagar la mentoría</button>
         <p class="m-msg" id="m-msg" role="status"></p>
-        <p class="m-fine">Pagas en línea con Bold. ¿Tienes dudas antes de pagar? <a class="link" href="https://wa.me/573043148428?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20LA%20REAL%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20mentor%C3%ADa." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
-        <p class="m-fine">Al pagar, acordamos contigo el día y la hora de las sesiones.</p>
+        <p class="m-fine" id="m-bold" hidden>Pagas en línea con Bold. ¿Tienes dudas antes de pagar? <a class="link" href="https://wa.me/573043148428?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20LA%20REAL%20y%20quiero%20saber%20m%C3%A1s%20de%20la%20mentor%C3%ADa." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+        <p class="m-fine">Al inscribirte, acordamos contigo el día y la hora de las sesiones.</p>
       </aside>
     </div>
   </section>

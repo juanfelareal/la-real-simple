@@ -71,10 +71,29 @@ function isWorkDay(date) {
   return CONFIG.workDays.includes(dow === 0 ? 7 : dow);
 }
 
+// Festivos de Colombia (Ley 51 de 1983): fijos, los que pasan al lunes y los que dependen de la Pascua
+function isHoliday(date) {
+  const y = +date.slice(0, 4);
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const plus = (d, n) => new Date(d.getTime() + n * 86400000);
+  const monday = (d) => plus(d, (8 - d.getUTCDay()) % 7);
+  const utc = (md) => new Date(`${y}-${md}T00:00:00Z`);
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const easter = new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1));
+  return [
+    ...['01-01', '05-01', '07-20', '08-07', '12-08', '12-25'].map(utc),
+    ...['01-06', '03-19', '06-29', '08-15', '10-12', '11-01', '11-11'].map((md) => monday(utc(md))),
+    ...[-3, -2, 43, 64, 71].map((d) => plus(easter, d)),
+  ].some((d) => iso(d) === date);
+}
+
 function isBookableDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const days = (new Date(`${date}T00:00:00Z`) - new Date(`${bogotaToday()}T00:00:00Z`)) / 86400000;
-  return days >= 0 && days <= CONFIG.maxDaysAhead && isWorkDay(date);
+  return days >= 0 && days <= CONFIG.maxDaysAhead && isWorkDay(date) && !isHoliday(date);
 }
 
 function allSlots() {
@@ -117,5 +136,5 @@ function freeSlots(date, busy) {
 
 module.exports = {
   CONFIG, busyCalendarIds, eventCalendarIds, hasCredentials, isMockMode, getClients,
-  slotStart, isBookableDate, allSlots, busyPeriods, freeSlots,
+  slotStart, isHoliday, isBookableDate, allSlots, busyPeriods, freeSlots,
 };

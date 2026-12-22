@@ -3,16 +3,17 @@
 // Disponibilidad y reserva: /api/get-availability y /api/book-appointment (Google Calendar).
 (() => {
   const REVENUE = ['Aún no vendo online', 'Menos de $20M al mes', '$20M a $50M al mes', '$50M a $150M al mes', '$150M a $500M al mes', 'Más de $500M al mes'];
-  const AD_SPEND = ['No invierto todavía', 'Menos de $3M al mes', '$3M a $5M al mes', '$5M a $15M al mes', 'Más de $15M al mes'];
+  // Con estas ventas Growth Partner todavía no conviene: se ofrece la Academia
+  const EARLY = REVENUE.slice(0, 2);
+  const WA = 'https://wa.me/573043148428?text=' + encodeURIComponent('Hola, vengo de la página de LA REAL y quiero hablar de mi marca.');
   const FIELDS = [
     { k: 'name', label: 'Nombre', type: 'text', auto: 'name' },
     { k: 'email', label: 'Correo', type: 'email', auto: 'email' },
     { k: 'phone', label: 'Celular', type: 'tel', auto: 'tel' },
     { k: 'brand', label: 'Marca', type: 'text', auto: 'organization' },
     { k: 'website', label: 'Sitio web o Instagram', type: 'text', full: true, auto: 'url' },
-    { k: 'revenue', label: 'Ventas online al mes', options: REVENUE },
-    { k: 'ad_spend', label: 'Inversión en anuncios al mes', options: AD_SPEND },
-    { k: 'goal', label: '¿Qué quieres resolver?', textarea: true, full: true },
+    { k: 'revenue', label: 'Ventas online al mes', options: REVENUE, full: true },
+    { k: 'goal', label: '¿Qué quieres resolver? (opcional)', textarea: true, full: true, optional: true },
   ];
   const DOW = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
   const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -27,11 +28,29 @@
     const d = new Date(Date.now() - 5 * 3600e3 + offsetDays * 86400e3);
     return { iso: d.toISOString().slice(0, 10), dow: d.getUTCDay(), day: d.getUTCDate(), month: d.getUTCMonth() };
   }
+  // Festivos de Colombia (Ley 51 de 1983): fijos, los que pasan al lunes y los que dependen de la Pascua
+  function isHoliday(date) {
+    const y = +date.slice(0, 4);
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const plus = (d, n) => new Date(d.getTime() + n * 86400000);
+    const monday = (d) => plus(d, (8 - d.getUTCDay()) % 7);
+    const utc = (md) => new Date(`${y}-${md}T00:00:00Z`);
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+    const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    const easter = new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1));
+    return [
+      ...['01-01', '05-01', '07-20', '08-07', '12-08', '12-25'].map(utc),
+      ...['01-06', '03-19', '06-29', '08-15', '10-12', '11-01', '11-11'].map((md) => monday(utc(md))),
+      ...[-3, -2, 43, 64, 71].map((d) => plus(easter, d)),
+    ].some((d) => iso(d) === date);
+  }
   function workDays(n) {
     const out = [];
     for (let i = 0; out.length < n && i < 40; i++) {
       const d = bogotaDate(i);
-      if (d.dow !== 0 && d.dow !== 6) out.push(d);
+      if (d.dow !== 0 && d.dow !== 6 && !isHoliday(d.iso)) out.push(d);
     }
     return out;
   }
@@ -57,14 +76,16 @@
     if (!service) return;
     if (state.step === 'done') reset();
     // Si cambia de servicio se conservan los datos, pero vuelve al paso 1
-    if (revenue) { state.data.revenue = revenue; state.step = 'form'; }
     if (state.data.service !== service) { state.data.service = service; state.step = 'form'; state.time = null; }
+    if (revenue) { state.data.revenue = revenue; state.step = tooEarly() ? 'early' : 'form'; }
+    else if (state.step === 'early') state.step = 'form';
     render();
     root.hidden = false;
     document.body.classList.add('ag-lock');
     requestAnimationFrame(() => root.classList.add('open'));
     panel.querySelector('.ag-close').focus({ preventScroll: true });
   }
+  const tooEarly = () => state.data.service === 'Growth Partner' && EARLY.includes(state.data.revenue);
   function close() {
     root.classList.remove('open');
     document.body.classList.remove('ag-lock');
@@ -88,6 +109,7 @@
 
   function render() {
     if (state.step === 'form') renderForm();
+    else if (state.step === 'early') renderEarly();
     else if (state.step === 'time') renderTime();
     else renderDone();
     panel.querySelector('.ag-close').addEventListener('click', close);
@@ -125,13 +147,30 @@
       const bad = (k) => { const el = panel.querySelector(`[data-f="${k}"]`); el.classList.add('err'); first = first || el; };
       FIELDS.forEach((f) => {
         const v = (state.data[f.k] || '').trim();
+        if (f.optional) return;
         if (!v || (f.k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (f.k === 'phone' && v.replace(/\D/g, '').length < 7)) bad(f.k);
       });
       if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if (tooEarly()) { state.step = 'early'; render(); return; }
       state.step = 'time';
       window.fbq && fbq('track', 'Lead', { content_name: state.data.service });
       render();
     });
+  }
+
+  // ---------- Todavía no es para Growth Partner ----------
+  function renderEarly() {
+    const open = new Date() <= new Date('2027-01-15T23:59:59-05:00'); // la Academia se anuncia hasta que inicia
+    panel.innerHTML = `${head('Antes de agendar')}
+      <h3 id="ag-title">Growth Partner <b>todavía no te conviene.</b></h3>
+      <p class="ag-sub">Con menos de $20M al mes en ventas, nuestro valor fijo te dejaría muy poco margen. ${open
+        ? 'Si ya tienes un producto probado, empieza por la Academia: 3 meses, con dos sesiones en vivo cada semana, para que tú o tu equipo hagan crecer la tienda.'
+        : 'Cuéntanos de tu marca por WhatsApp y te decimos por dónde empezar.'}</p>
+      <div class="ag-actions">${open
+        ? `<a class="btn btn-dark" href="/acompanamiento">Ver la Academia</a><a class="ag-back" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`
+        : `<a class="btn btn-dark" href="${WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`}</div>
+      <button class="ag-back" type="button" data-change>Vendo más de $20M al mes</button>`;
+    panel.querySelector('[data-change]').addEventListener('click', () => { state.data.revenue = ''; state.step = 'form'; render(); });
   }
 
   // ---------- Paso 2: día y hora ----------

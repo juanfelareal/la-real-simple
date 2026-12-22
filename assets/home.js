@@ -117,6 +117,12 @@
     s.onerror = () => { s.remove(); fail(new Error()); };
     document.head.append(s);
   });
+  // El botón de pago solo aparece cuando el servidor ya tiene las llaves de Bold
+  fetch('/api/bold-checkout').then((r) => (r.ok ? r.json() : {})).then(({ ready }) => {
+    if (!ready) return;
+    $('#m-ask').hidden = true;
+    pay.hidden = $('#m-bold').hidden = false;
+  }).catch(() => {});
   pay.addEventListener('click', async () => {
     pay.disabled = true;
     msg.textContent = 'Abriendo el pago…';

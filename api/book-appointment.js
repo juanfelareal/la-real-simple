@@ -9,7 +9,7 @@ const {
 } = require('./_calendar');
 
 const REQUIRED = {
-  service: ['service', 'name', 'email', 'phone', 'brand', 'website', 'revenue', 'goal'],
+  service: ['service', 'name', 'email', 'phone', 'brand', 'website', 'revenue'],
   partner: ['name', 'email', 'phone', 'brand', 'website', 'category', 'time_selling', 'revenue', 'ad_spend', 'has_agency', 'goal'],
   advisor: ['name', 'email', 'phone', 'brand', 'website', 'stage', 'what_you_sell', 'revenue', 'tried', 'goal'],
 };
