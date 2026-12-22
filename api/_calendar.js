@@ -85,6 +85,7 @@ function isHoliday(date) {
   const easter = new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1));
   return [
     ...['01-01', '05-01', '07-20', '08-07', '12-08', '12-25'].map(utc),
+    ...['12-24', '12-31'].map(utc), // no son festivos: LA REAL no agenda esos días
     ...['01-06', '03-19', '06-29', '08-15', '10-12', '11-01', '11-11'].map((md) => monday(utc(md))),
     ...[-3, -2, 43, 64, 71].map((d) => plus(easter, d)),
   ].some((d) => iso(d) === date);
