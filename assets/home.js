@@ -53,6 +53,21 @@
   // Antes y después
   $('#ba-r').addEventListener('input', (e) => $('#ba').style.setProperty('--x', `${e.target.value}%`));
 
+  // Línea de tiempo: el trazo avanza hasta el centro de la pantalla
+  const tl = $('#tl');
+  if (tl && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const r = tl.getBoundingClientRect();
+      tl.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(4));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  }
+
   // Videos: solo se descargan cuando la persona los toca
   document.querySelectorAll('.vid').forEach((b) => b.addEventListener('click', () => {
     let v = b.querySelector('video');
