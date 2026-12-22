@@ -53,3 +53,4 @@
   .prog .team.four figcaption{font-size:15px}
 }
 .big-sub{font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--ink);max-width:34ch}
+.prog h2 .h2-n{display:block;margin-top:14px;font-size:clamp(20px,2.2vw,28px);line-height:1.25;letter-spacing:-.02em;color:var(--ink-2)}
