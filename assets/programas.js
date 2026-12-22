@@ -1,4 +1,4 @@
-// LA REAL — Academia y Mentoría: pago con Bold, calculadora y detalles de la página
+// LA REAL — Academia y Mentoría: pago con Bold y detalles de la página
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
 
@@ -67,28 +67,6 @@
       const n = Math.ceil((START - Date.now()) / 86400000);
       days.textContent = n === 1 ? 'Falta 1 día para empezar.' : `Faltan ${n} días para empezar.`;
     }
-  }
-
-  // Mentoría: cuánto deja un cliente
-  const calc = $('#calc');
-  if (calc) {
-    const cop = (v) => `${v < 0 ? '-' : ''}$${Math.abs(v).toLocaleString('es-CO')}`;
-    const val = (k) => +$(`[data-i=${k}]`, calc).value;
-    const run = () => {
-      const fee = val('fee'), hrs = val('hrs'), cost = val('cost');
-      const spend = hrs * cost, left = fee - spend, pct = Math.round((left / fee) * 100);
-      $('[data-o=fee]', calc).textContent = cop(fee);
-      $('[data-o=hrs]', calc).textContent = `${hrs} horas`;
-      $('[data-o=cost]', calc).textContent = cop(cost);
-      $('[data-r=fee]', calc).textContent = cop(fee);
-      $('[data-r=cost]', calc).textContent = cop(-spend);
-      $('[data-r=left]', calc).textContent = cop(left);
-      $('[data-m]', calc).style.width = `${Math.max(0, pct)}%`;
-      $('[data-say]', calc).textContent = left > 0 ? `De cada $100 que le cobras, te quedan $${pct}.`
-        : left === 0 ? 'Con este cliente trabajas y no te queda nada.' : `Este cliente te cuesta ${cop(-left)} al mes.`;
-    };
-    calc.addEventListener('input', run);
-    run();
   }
 
   // Gráfica: el dato de cada barra al pasar el cursor o el dedo

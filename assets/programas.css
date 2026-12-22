@@ -25,22 +25,9 @@
 .has.wide{margin-top:clamp(28px,3vw,44px)}
 .has.wide li{font-size:18px;padding:14px 0}
 .close h2{max-width:16ch}
-/* Calculadora */
-.calc{display:grid;gap:48px;margin-top:clamp(40px,5vw,72px)}
-.ins{display:grid;gap:34px}
-.ins label{display:grid;gap:6px;font-size:17px;color:var(--on-dark-2)}
-.ins output{font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.04em;font-weight:500;color:var(--on-dark);font-variant-numeric:tabular-nums}
-.ins input{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;margin-top:4px}
-.ins input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#6B6863}
-.ins input::-moz-range-track{height:4px;border-radius:2px;background:#6B6863}
-.ins input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--on-dark)}
-.ins input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--on-dark)}
-.meter{height:14px;margin-top:26px;border-radius:7px;background:#55534F;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-.res-c dl{margin-top:22px}
-.res-c dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(243,241,237,.18)}
-.res-c dd{font-variant-numeric:tabular-nums}
-.res-c .u{font-weight:600}
+/* Orbit en la mentoría */
+.worth{margin-top:18px;font-size:18px;color:var(--on-dark-2)}
+.worth b{display:block;font-size:clamp(34px,3.4vw,52px);line-height:1.05;letter-spacing:-.045em;font-weight:500;color:var(--on-dark);margin-bottom:4px}
 @media(min-width:700px){
   .when{grid-template-columns:repeat(4,auto);justify-content:space-between}
   .duo,.also{grid-template-columns:1fr 1fr}
@@ -48,7 +35,6 @@
   .prog .team.four{grid-template-columns:repeat(4,1fr)}
 }
 @media(min-width:980px){
-  .calc{grid-template-columns:1fr 1fr;gap:88px;align-items:center}
   .prog .tl>li{display:grid;grid-template-columns:1.3fr 1fr;column-gap:64px;align-items:start}
   .prog .tl>li h3,.prog .tl>li p:not(.out){grid-column:1}
   .prog .tl .out{grid-column:2;grid-row:1/span 2;margin-top:4px}
