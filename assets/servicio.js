@@ -44,6 +44,52 @@
     } else v.pause();
   }));
 
+  // Carrusel de la portada: los videos visibles corren sin sonido; al tocar uno, suena solo ese
+  const reel = $('#reel');
+  if (reel) {
+    const cards = [...reel.children], nav = $('#reel-nav'), stop = nav.querySelector('[data-stop]');
+    const [prev, next] = nav.querySelectorAll('[data-go]');
+    let held = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const seen = new Set();
+    const video = (b) => {
+      let v = b.querySelector('video');
+      if (!v) {
+        const img = b.querySelector('img');
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.poster = img.src; v.src = b.dataset.v;
+        img.replaceWith(v);
+      }
+      return v;
+    };
+    const mute = (b) => { b.setAttribute('aria-pressed', 'false'); const v = b.querySelector('video'); if (v) v.muted = true; };
+    const run = () => {
+      stop.textContent = held ? 'Reproducir' : 'Pausar';
+      cards.forEach((b) => { if (seen.has(b) && !held) video(b).play().catch(() => {}); else b.querySelector('video')?.pause(); });
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else { seen.delete(e.target); mute(e.target); } });
+      run();
+    }, { threshold: .5 });
+    cards.forEach((b) => io.observe(b));
+    reel.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(mute);
+      if (!on) return;
+      const v = video(b);
+      b.setAttribute('aria-pressed', 'true');
+      v.muted = false; v.currentTime = 0;
+      seen.add(b); held = false; run();
+    });
+    stop.addEventListener('click', () => { held = !held; run(); });
+    nav.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) reel.scrollBy({ left: b.dataset.go * reel.clientWidth * .75, behavior: 'smooth' }); });
+    const sync = () => { prev.disabled = reel.scrollLeft < 4; next.disabled = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 4; };
+    reel.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
   if (!$('#mails')) return;
 
   // Correos: flechas en el computador; al tocar uno se abre completo
