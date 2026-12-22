@@ -222,6 +222,7 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 
 /* Orbit */
 .orbit h2{max-width:22ch;font-size:clamp(32px,4.4vw,60px)}
+.orbit mark{background:var(--accent);color:var(--ink);padding:0 .16em .04em;border-radius:.14em;white-space:nowrap}
 .day{display:grid;gap:36px;margin-top:clamp(44px,5vw,72px)}
 .pk{font-size:16px;color:var(--on-dark-2)}
 .pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:clamp(220px,26vw,400px)}
