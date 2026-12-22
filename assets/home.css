@@ -190,6 +190,15 @@ h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;font
 .steps li{border-top:1.5px solid var(--ink);padding-top:16px}
 .steps p{margin-top:8px;color:var(--ink-2);font-size:16px;max-width:38ch}
 
+/* Mentoría */
+.ment{background:var(--surface);border-top:1px solid var(--line-2)}
+.ment .wrap{display:grid;gap:44px}
+.ment .price{background:var(--bg)}
+.m-msg{margin-top:14px;font-size:16px;line-height:1.4}
+.m-msg:empty{display:none}
+.m-fine{margin-top:16px;font-size:15px;color:var(--ink-2)}
+.btn:disabled{opacity:.6;cursor:default}
+
 .acad{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding-block:clamp(56px,6vw,88px)}
 .acad .wrap{display:grid;gap:28px}
 .acad p{margin-top:16px;max-width:52ch;font-size:18px}
@@ -243,7 +252,8 @@ footer a{padding-block:8px} footer a:hover{color:var(--on-dark)}
   .day{grid-template-columns:1fr 1.15fr;gap:72px;align-items:end}
   .mods{grid-template-columns:repeat(4,1fr)}
   .gp-in{grid-template-columns:1.5fr 1fr;gap:72px}
-  .price{position:sticky;top:88px}
+  .gpart .price{position:sticky;top:88px}
+  .ment .wrap{grid-template-columns:1.5fr 1fr;gap:72px;align-items:start}
   .res-top{grid-template-columns:1.35fr 1fr;align-items:end;gap:56px}
   .charts{grid-template-columns:1fr 1fr;gap:56px}
   .case{grid-template-columns:1fr 2fr;gap:56px;align-items:end}

@@ -1,0 +1,25 @@
+// LA REAL — firma los pagos del Botón de pagos de Bold.
+// El precio vive aquí, no en la página: el navegador solo dice qué producto quiere.
+// Variables en Vercel: BOLD_IDENTITY_KEY (pública) y BOLD_SECRET_KEY (secreta), las dos del mismo ambiente.
+const crypto = require('crypto');
+
+const PRODUCTS = {
+  mentoria: { amount: '2000', currency: 'USD', description: 'Mentoría para agencias y traffickers' },
+};
+
+module.exports = (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Método no permitido' }); }
+
+  const id = req.body && req.body.product;
+  const product = typeof id === 'string' && Object.hasOwn(PRODUCTS, id) ? PRODUCTS[id] : null;
+  if (!product) return res.status(400).json({ error: 'Producto no válido' });
+
+  const apiKey = (process.env.BOLD_IDENTITY_KEY || '').trim();
+  const secret = (process.env.BOLD_SECRET_KEY || '').trim();
+  if (!apiKey || !secret) return res.status(503).json({ error: 'El pago en línea no está disponible' });
+
+  const orderId = `${id}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+  const integritySignature = crypto.createHash('sha256').update(orderId + product.amount + product.currency + secret).digest('hex');
+  return res.status(200).json({ orderId, apiKey, integritySignature, ...product });
+};
