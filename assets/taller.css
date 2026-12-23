@@ -62,8 +62,52 @@
 .les small{font-size:16px;letter-spacing:0;font-weight:400;color:var(--ink-2)}
 @media(max-width:699px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}.phones li{flex:0 0 72%;scroll-snap-align:start}}
 @media(min-width:900px){.course{grid-template-columns:1.1fr 1fr;gap:88px}.warr .wrap{grid-template-columns:1.1fr 1fr;gap:72px}.warr .wrap::before{grid-column:1/-1;margin-bottom:0}}
-.uses ul{list-style:none;margin-top:clamp(36px,4vw,60px);border-bottom:1px solid var(--line-2)}
-.uses li{display:grid;gap:14px 40px;padding:26px 0;border-top:1px solid var(--line-2)}
-.uses h3{text-wrap:balance;font-size:clamp(23px,2.1vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:500;max-width:20ch}
-.uses li b{display:block;margin-bottom:2px;font-size:16px;font-weight:400;color:var(--ink-2)}
-@media(min-width:900px){.uses li{grid-template-columns:1.25fr 1fr 1fr;gap:56px;padding:30px 0}}
+.chat{display:grid;padding:clamp(18px,1.8vw,26px);border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface)}
+.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);font-weight:500}
+.chat-top .claude,.talk .claude{width:22px;height:22px}
+.chat-log{display:flex;flex-direction:column;gap:18px;min-height:270px;padding:22px 0}
+.me{align-self:flex-end;justify-self:end;max-width:min(88%,46ch);padding:14px 18px;border-radius:20px 20px 6px 20px;background:var(--ink);color:var(--on-dark);font-size:18px;line-height:1.4}
+.chat-log .ai{max-width:34ch;font-size:19px;line-height:1.45}
+.chat-log .w{opacity:0;animation:w .25s forwards}
+.chat-log .in{animation:w .3s both}
+.dots{display:flex;gap:6px;padding:10px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--ink-2);animation:dot 1s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes w{from{opacity:0}to{opacity:1}}
+@keyframes dot{from{opacity:.25}to{opacity:1}}
+.chat-try{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.chat-try p{flex-basis:100%;font-size:16px;color:var(--ink-2)}
+.chat-try button{min-height:44px;padding:8px 16px;border:1px solid var(--line-2);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.chat-try button:hover{border-color:var(--ink)}
+.chat-try [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+.chat-try button:focus-visible,.acc summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chat figcaption{margin-top:18px;font-size:17px;line-height:1.4}
+.acc{margin-top:clamp(36px,4vw,60px);border-bottom:1px solid var(--line-2)}
+.acc details{border-top:1px solid var(--line-2)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:30px;line-height:1;font-weight:300}
+.acc [open]>summary::after{content:"−"}
+.acc h3{font-size:clamp(23px,2.5vw,36px);line-height:1.12;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+.use{display:grid;gap:28px;padding:6px 0 44px}
+.talk{display:grid;gap:22px;min-width:0;max-width:620px}
+.talk .ai{min-width:0;max-width:620px}
+.talk .ai>p{display:flex;gap:12px;font-size:19px;line-height:1.4}
+.talk .ai>p .claude{margin-top:2px}
+.you{align-self:start;padding-top:16px;border-top:1.5px solid var(--ink);font-size:clamp(20px,1.7vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.you b{display:block;margin-bottom:4px;font-size:16px;letter-spacing:0;font-weight:400;color:var(--ink-2)}
+.talk .kit{margin-top:18px;background:#fff}
+.ads{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ads li{display:flex;flex-direction:column;justify-content:space-between;gap:16px;aspect-ratio:4/5;padding:18px;border-radius:var(--r-md);background:var(--ink);color:var(--on-dark);font-size:clamp(20px,1.9vw,26px);line-height:1.08;letter-spacing:-.03em;font-weight:500}
+.ads li:nth-child(2){background:#E4E0D8;color:var(--ink)}
+.ads li:nth-child(3){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ads small{font-size:16px;line-height:1.3;letter-spacing:0;font-weight:400}
+.sum{margin-top:18px;padding:6px 22px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:#fff}
+.sum div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:13px 0;border-top:1px solid var(--line)}
+.sum div:first-child{border-top:0}
+.sum dd{font-weight:500;font-variant-numeric:tabular-nums}
+.msg{margin-top:18px;padding:20px 22px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:#fff;font-size:18px;line-height:1.5}
+.uses .m-fine{margin-top:18px}
+@media(max-width:599px){.ads{grid-template-columns:1fr}.ads li{aspect-ratio:auto;min-height:120px}}
+@media(min-width:900px){.use{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:88px}}
+@media(prefers-reduced-motion:reduce){.chat-log *{animation:none!important;opacity:1!important}}
