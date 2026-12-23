@@ -25,7 +25,7 @@
 .price .fine{margin-top:16px;font-size:14px;color:var(--muted)}
 .how .wrap{display:grid;gap:40px}
 .how figure{display:flex;align-items:center;gap:18px;margin-top:32px}
-.how figure img{width:96px;height:120px;object-fit:cover;border-radius:var(--r-md)}
+.how figure img{flex:none;width:96px;height:120px;object-fit:cover;border-radius:var(--r-md)}
 .how figcaption{color:var(--ink-2);font-size:16px}
 .how figcaption b{display:block;color:var(--ink);font-size:20px;font-weight:600}
 .how ol{list-style:none;counter-reset:s}
