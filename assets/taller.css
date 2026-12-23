@@ -63,9 +63,14 @@
 @media(prefers-reduced-motion:reduce){.chat-log *{animation:none!important;opacity:1!important}}
 .few h2{margin-bottom:18px;font-size:clamp(24px,2.1vw,30px);line-height:1.15;letter-spacing:-.03em;max-width:none}
 .few>p{margin-top:16px;font-size:17px;line-height:1.45;color:var(--ink-2)}
-.screen{position:relative;margin-top:clamp(28px,3vw,44px);aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:var(--ink)}
-.screen img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;opacity:.55}
-.screen p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:16px;text-align:center;color:#fff;font-size:clamp(17px,1.6vw,21px);font-weight:500}
-.screen i{display:grid;place-items:center;width:clamp(64px,7vw,96px);aspect-ratio:1;border-radius:50%;background:#fff}
-.screen i::after{content:"";margin-left:12%;border-left:clamp(18px,2vw,28px) solid var(--ink);border-block:clamp(11px,1.2vw,17px) solid transparent}
 .vsl .ctas{margin-top:32px}
+.screen{position:relative;margin-top:clamp(28px,3vw,44px);aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:var(--ink)}
+.screen video{width:100%;height:100%}
+.screen button{position:absolute;inset:0;display:flex;align-items:flex-end;gap:16px;padding:clamp(16px,3vw,40px);border:0;background:none;color:var(--on-dark);font:500 clamp(18px,1.8vw,24px)/1.2 var(--sans);letter-spacing:-.02em;text-align:left;cursor:pointer;align-items:center;align-content:end;flex-wrap:wrap}
+.screen button small{flex-basis:auto;font-size:16px;font-weight:400;letter-spacing:0;color:var(--on-dark-2)}
+.screen button i{display:grid;place-items:center;width:clamp(56px,6vw,84px);aspect-ratio:1;border-radius:50%;background:var(--accent);transition:transform .25s}
+.screen button:hover i{transform:scale(1.07)}
+.screen button i::after{content:"";margin-left:10%;border-left:clamp(16px,1.8vw,24px) solid var(--ink);border-block:clamp(10px,1.1vw,15px) solid transparent}
+.screen button:focus-visible{outline:3px solid var(--accent);outline-offset:-6px;border-radius:var(--r-lg)}
+.screen button[hidden]{display:none}
+@media(max-width:699px){.screen button small{display:none}.screen button i{width:48px}}

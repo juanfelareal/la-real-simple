@@ -25,3 +25,13 @@
   btns.forEach(function(b){b.addEventListener('click',function(){play(b)})});
   if(!calm)play(btns[0]);
 })();
+
+/* Video: la portada tapa los controles hasta que la persona le da play. */
+(function(){
+  var v=document.getElementById('vsl'),b=document.getElementById('vsl-play');
+  if(!v||!b)return;
+  v.controls=false;
+  b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play();v.focus()});
+  v.addEventListener('play',function(){b.hidden=true;v.controls=true});
+  v.addEventListener('ended',function(){v.load();v.controls=false;b.hidden=false});
+})();
