@@ -97,6 +97,8 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
   function er(c,i,t){$(i).textContent=t;c.setAttribute('aria-invalid',t?'true':'false');return t?c:null}
   // Un celular colombiano de 10 dígitos se guarda con +57. Los demás se guardan como los escriben.
   function cel(v){var d=v.replace(/\D/g,'');if(d.length<7||d.length>15)return null;if(/^\s*\+/.test(v))return'+'+d;if(/^3\d{9}$/.test(d))return'+57'+d;if(/^573\d{9}$/.test(d))return'+'+d;return d}
+  // Si falla la red o la base, reintenta dos veces. El correo es único por lista, así que no se duplica.
+  async function enviar(o){for(var i=0;;i++){try{var r=await fetch(LM_CONFIG.url+'/rest/v1/leads',o);if(r.status<500||i>1)return r}catch(x){if(i>1)throw x}await new Promise(function(k){setTimeout(k,1200*(i+1))})}}
   function fin(m){$('mail').textContent=m;f.hidden=true;$('ok').hidden=false;$('ok').focus({preventScroll:true});$('ok').scrollIntoView({block:'center'})}
   f.addEventListener('submit',async function(e){
     e.preventDefault();$('e0').textContent='';
@@ -106,7 +108,7 @@ src="https://www.facebook.com/tr?id=1382774486651868&ev=PageView&noscript=1"
     if(f.empresa_web.value){fin(m);return}
     b.disabled=true;b.textContent='Guardando…';
     try{
-      var r=await fetch(LM_CONFIG.url+'/rest/v1/leads',{method:'POST',headers:{apikey:LM_CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({lead_magnet_id:ID,nombre:n,email:m,whatsapp:c,consentimiento_texto:$('ct').textContent.trim(),utm_source:u('utm_source'),utm_medium:u('utm_medium'),utm_campaign:u('utm_campaign')})});
+      var r=await enviar({method:'POST',headers:{apikey:LM_CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({lead_magnet_id:ID,nombre:n,email:m,whatsapp:c,consentimiento_texto:$('ct').textContent.trim(),utm_source:u('utm_source'),utm_medium:u('utm_medium'),utm_campaign:u('utm_campaign')})});
       if(!r.ok){var j=await r.json().catch(function(){return{}});if(j.code!=='23505')throw new Error(r.status)}
       else if(window.fbq)fbq('track','Lead',{content_name:'Taller IA lista de espera'});
       fin(m);
