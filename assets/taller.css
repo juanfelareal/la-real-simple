@@ -30,3 +30,17 @@
   .limits dl div{grid-template-columns:1fr 1.3fr;align-items:baseline}
 }
 @media(max-width:699px){.shots{grid-template-columns:1fr}.shots img+img{width:62%;margin:0 auto}}
+.claude{fill:#D97757;flex:none}
+.demo blockquote b{display:flex;align-items:center;gap:8px}
+.demo .claude{width:20px;height:20px}
+.live2 .wrap,.need .wrap{display:grid;gap:28px}
+.live2 .say2{font-size:clamp(23px,2.3vw,34px);line-height:1.2;letter-spacing:-.03em;font-weight:500;max-width:24ch}
+.live2 .btn{margin-top:30px}
+.mark{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.045em;font-weight:500}
+.mark .claude{width:1.05em;height:1.05em}
+.need h2{font-size:clamp(32px,4vw,54px)}
+.plan{display:grid;gap:16px;margin-top:32px;padding-block:22px;border-block:1.5px solid var(--ink)}
+.plan dt{font-size:16px;color:var(--ink-2)}
+.plan dd{margin-top:2px;font-size:clamp(21px,1.9vw,27px);line-height:1.15;letter-spacing:-.03em;font-weight:500}
+@media(min-width:900px){.live2 .wrap{grid-template-columns:1.1fr 1fr;gap:72px}.need .wrap{grid-template-columns:1fr 1.7fr;gap:72px}}
+@media(min-width:600px){.plan{grid-template-columns:repeat(3,auto);justify-content:space-between}}
